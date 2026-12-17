@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35303.130
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MinutGeorgeAlexandruLab7", "MinutGeorgeAlexandruLab7.csproj", "{C0CEC8DB-3DDE-4790-88C7-65E25BEEFE53}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MinutGeorgeAlexandruLab7", "MinutGeorgeAlexandruLab7.csproj", "{C0CEC8DB-3DDE-4790-88C7-65E25BEEFE53}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShoppingListAPI", "ShoppingListAPI\ShoppingListAPI.csproj", "{4522FB7A-BAE8-401D-9432-E94D60E58906}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,6 +19,10 @@ Global
 		{C0CEC8DB-3DDE-4790-88C7-65E25BEEFE53}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C0CEC8DB-3DDE-4790-88C7-65E25BEEFE53}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C0CEC8DB-3DDE-4790-88C7-65E25BEEFE53}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{4522FB7A-BAE8-401D-9432-E94D60E58906}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4522FB7A-BAE8-401D-9432-E94D60E58906}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4522FB7A-BAE8-401D-9432-E94D60E58906}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4522FB7A-BAE8-401D-9432-E94D60E58906}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -5,28 +5,63 @@ namespace MinutGeorgeAlexandruLab7;
 
 public partial class ListEntryPage : ContentPage
 {
-    readonly ShoppingListDatabase database;
+    readonly IShopListService service;
 
-    public ListEntryPage(ShoppingListDatabase database)
+    public ListEntryPage(IShopListService service)
     {
         InitializeComponent();
-        this.database = database;
+        this.service = service;
     }
 
-    // Se execută de fiecare dată când pagina devine vizibilă,
-    // deci și la revenirea din pagina ListPage.
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        collectionView.ItemsSource = await database.GetShopListsAsync();
+
+        if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+        {
+            await DisplayAlert("Fără conexiune",
+                "Verificați conexiunea la internet.", "OK");
+            return;
+        }
+        try
+        {
+            collectionView.ItemsSource = await service.GetShopListsAsync();
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlert("Eroare",
+                $"Listele nu au putut fi încărcate: {ex.Message}", "OK");
+        }
     }
 
     async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(e.NewTextValue))
-            collectionView.ItemsSource = await database.GetShopListsAsync();
-        else
-            collectionView.ItemsSource = await database.SearchShopListsAsync(e.NewTextValue);
+        try
+        {
+            if (string.IsNullOrWhiteSpace(e.NewTextValue))
+                collectionView.ItemsSource = await service.GetShopListsAsync();
+            else
+                collectionView.ItemsSource = await service.SearchShopListsAsync(e.NewTextValue);
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlert("Eroare",
+                $"Căutarea nu a putut fi efectuată: {ex.Message}", "OK");
+        }
+    }
+
+    async void OnRefreshing(object? sender, EventArgs e)
+    {
+        try
+        {
+            collectionView.ItemsSource = await service.GetShopListsAsync();
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlert("Eroare",
+                $"Listele nu au putut fi încărcate: {ex.Message}", "OK");
+        }
+        refreshView.IsRefreshing = false;
     }
 
     async void OnShopListAddedClicked(object? sender, EventArgs e)
@@ -42,7 +77,6 @@ public partial class ListEntryPage : ContentPage
         if (e.CurrentSelection.FirstOrDefault() is not ShopList slist)
             return;
 
-        // deselectăm elementul, ca aceeași listă să poată fi aleasă din nou
         collectionView.SelectedItem = null;
 
         await Shell.Current.GoToAsync(nameof(ListPage), new Dictionary<string, object>
